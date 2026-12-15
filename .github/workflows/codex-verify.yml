@@ -32,3 +32,10 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           sleep 1
           NODE_PATH="$RUNNER_TEMP/arcade-ci/node_modules" node .github/scripts/verify-game.cjs
+      - name: Report authored browser coverage
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          npm ci --prefix .github/test-fixtures/neon-step-coverage --ignore-scripts
+          npm run --prefix .github/test-fixtures/neon-step-coverage report
+          npm run --prefix .github/test-fixtures/neon-step-coverage report -- --shipped
